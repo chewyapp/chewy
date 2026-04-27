@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Now Watching 📽</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Ticker ── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🎬 NOW WATCHING</span><span>★ LOG IT</span><span>📽 RANK IT</span><span>🍿 WATCH MORE</span><span>✨ COMPARISON COUNTING SORT</span><span>🎬 NOW WATCHING</span><span>★ LOG IT</span><span>📽 RANK IT</span><span>🍿 WATCH MORE</span><span>✨ COMPARISON COUNTING SORT</span>
+  </div>
+</div>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Comparison Counting Sort</div>
+    <h1 class="hero-title">Now<br/><em>Watching</em></h1>
+    <p class="hero-sub">Presented by Group 2</p>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ── Suggestion Shelf ── -->
+  <div class="suggest-section">
+    <div class="suggest-section-label">✨ quick picks — click any to fill the form</div>
+    <div class="suggest-shelf" id="suggest-shelf"></div>
+  </div>
+
+  <!-- ══ LEFT: Log Panel ══ -->
+  <aside class="log-panel">
+
+    <!-- Type toggle -->
+    <div class="type-toggle">
+      <button class="type-btn active" id="type-movie" onclick="setType('movie',this)">🎬 Film</button>
+      <button class="type-btn" id="type-show" onclick="setType('show',this)">📺 Show</button>
+    </div>
+
+    <div class="log-form">
+      <div class="field">
+        <label for="inp-title">Title</label>
+        <input type="text" id="inp-title" placeholder="e.g. Rear Window…"/>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="inp-year">Year</label>
+          <input type="number" id="inp-year" placeholder="1954" min="1888" max="2099"/>
+        </div>
+        <div class="field">
+          <label for="inp-genre">Genre</label>
+          <select id="inp-genre">
+            <option>Drama</option>
+            <option>Romance</option>
+            <option>Thriller</option>
+            <option>Comedy</option>
+            <option>Action</option>
+            <option>Sci-Fi</option>
+            <option>Horror</option>
+            <option>Western</option>
+            <option>Musical</option>
+            <option>Crime</option>
+            <option>Animation</option>
+            <option>Documentary</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Star rating -->
+      <div class="field">
+        <label>Your Rating</label>
+        <div class="star-picker" id="star-picker">
+          <span class="star" data-v="1" onclick="setRating(1)">★</span>
+          <span class="star" data-v="2" onclick="setRating(2)">★</span>
+          <span class="star" data-v="3" onclick="setRating(3)">★</span>
+          <span class="star" data-v="4" onclick="setRating(4)">★</span>
+          <span class="star" data-v="5" onclick="setRating(5)">★</span>
+          <span class="star-label" id="star-label">tap a star</span>
+        </div>
+      </div>
+
+      <!-- Watch counter -->
+      <div class="field">
+        <label>Times Watched</label>
+        <div class="counter-row">
+          <button class="cnt-btn" onclick="changeCount(-1)">−</button>
+          <span class="cnt-val" id="cnt-val">1</span>
+          <button class="cnt-btn" onclick="changeCount(1)">+</button>
+        </div>
+      </div>
+
+      <!-- Review -->
+      <div class="field">
+        <label>Quick Take <span class="optional">(optional)</span></label>
+        <textarea id="inp-review" placeholder="hot take goes here…" rows="2" maxlength="200"></textarea>
+      </div>
+
+      <button class="btn-log" onclick="addEntry()">+ Log It!</button>
+    </div>
+
+    <!-- Sort Controls -->
+    <div class="sort-section">
+      <div class="sort-label-head">🗂 sort the vault</div>
+      <div class="sort-grid">
+        <button class="sort-pill" onclick="setSort('watches_desc',this)">👁 Most Watched</button>
+        <button class="sort-pill" onclick="setSort('watches_asc',this)">👁 Least Watched</button>
+        <button class="sort-pill" onclick="setSort('rating_desc',this)">★ Highest Rated</button>
+        <button class="sort-pill" onclick="setSort('rating_asc',this)">★ Lowest Rated</button>
+      </div>
+    </div>
+
+    <button class="btn-clear" onclick="clearAll()">🗑 clear everything</button>
+
+  </aside>
+
+  <!-- ══ RIGHT: Vault ══ -->
+  <section class="vault-col">
+
+    <!-- Stats -->
+    <div class="stats-bar" id="stats-bar" style="display:none">
+      <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-lbl">logged</span></div>
+      <div class="stat"><span class="stat-num" id="stat-films">0</span><span class="stat-lbl">films</span></div>
+      <div class="stat"><span class="stat-num" id="stat-shows">0</span><span class="stat-lbl">shows</span></div>
+      <div class="stat"><span class="stat-num" id="stat-avg">—</span><span class="stat-lbl">avg ★</span></div>
+      <div class="stat"><span class="stat-num" id="stat-watches">0</span><span class="stat-lbl">total views</span></div>
+    </div>
+
+    <!-- Vault -->
+    <div class="vault-panel">
+      <div class="vault-header">
+        <span class="vault-title">📼 The Vault</span>
+        <span class="sort-active" id="sort-active-label">log order</span>
+      </div>
+      <div id="vault-wrap">
+        <div class="empty-state">
+          <div class="empty-icon">🎭</div>
+          <p>nothing here yet!<br/>log something above ↑</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- end .main -->
+
+<script src="script.js"></script>
+</body>
+</html>
