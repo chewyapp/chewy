@@ -278,8 +278,6 @@ function renderVault() {
     const an = document.getElementById('algo-note'); if(an) an.classList.remove('show');
     return;
   }
-
-  // Sort button was clicked — run Comparison Counting Sort
   const { sorted, trace } = comparisonCountingSort([...vault]);
 
   const meta      = SORT_META[sortKey];
